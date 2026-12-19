@@ -45,8 +45,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (new URLSearchParams(window.location.search).has('status')) {
             openContactWindow();
         }
+        //Script to automaticall update my age
+        function getAge(dateString){
+            const ageTag = document.getElementById("myAge");  
+        
+            const today = new Date(Date.now());
+            const birthDate = new Date(dateString);
+            const age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || monthDiff === 0 && today.getDate() - birthDate.getDate() <0) {
+                age--;
+            }
+
+            ageTag.innerText = age;
+            return age;
+        }
     </script>
-    <body>
+    <body onload="getAge('April 30, 2001 00:00:00')">
         <header>
             <a onclick="switchLights()" title=" Flip the Light Switch"><h1>Geoffrey Coyne</h1></a>
             <div id="links">
@@ -91,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h2>About Me</h2>
                 <div class="postcontent">
                     <div class="posttext">
-                        <p>Hi! I'm Geoffrey Coyne, I'm a 25 year old Facility Records Technician at Louisville Gas and Electric. At work I use GIS to keep accurate records of Louisville and its surrounding area's electric assets. Through my geography classes at the University of Louisville and work at TreesLouisville, I learned how to look at problems through a spatial lens and answer the question "Why is <i>X</i> where it is". I have a strong understanding of ArcGIS Pro,  GE Smallworld, and QGis. Aside from geography, I have learned a fair amount about programming and have a good understanding of Python, Javascript, Arcade, SQL, and Rust. Outside of my academic interests I am passionate about music and I enjoy playing video games, watching TV, and riding my bike.</p>
+                        <p>Hi! I'm Geoffrey Coyne, I'm a <span id="myAge"></span> year old Facility Records Technician at Louisville Gas and Electric. At work I use GIS to keep accurate records of Louisville and its surrounding area's electric assets. Through my geography classes at the University of Louisville and work at TreesLouisville, I learned how to look at problems through a spatial lens and answer the question "Why is <i>X</i> where it is". I have a strong understanding of ArcGIS Pro,  GE Smallworld, and QGis. Aside from geography, I have learned a fair amount about programming and have a good understanding of Python, Javascript, Arcade, SQL, and Rust. Outside of my academic interests I am passionate about music and I enjoy playing video games, watching TV, and riding my bike.</p>
                         <div class="postimage">
                             <a href="media/about/me.jpg"><image src="media/about/me.jpg" class="image"></image></a>
                         </div>
@@ -101,4 +116,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         </article>        
     </body>
+
 </html>
